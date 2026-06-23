@@ -13,19 +13,36 @@
 <body>
 <div class="envoltura">
 
-  <header class="cabecera">
-    <div class="marca">
-      <div class="dorsal">G</div>
-      <div>
-        <h1>Gimnasio Control</h1>
-        <p>Registro diario de asistencia</p>
-      </div>
+<header class="cabecera">
+  <div class="marca">
+    <div class="dorsal">G</div>
+    <div>
+      <h1>CAMARA DEL TIEMPO</h1>
+      <p>Registro diario de asistencia</p>
     </div>
-    <nav class="enlaces">
-      <a href="/admin">Administrador</a>
-      <button id="btn-logout-usuario" class="boton boton-secundario" style="padding:9px 16px;">Cerrar sesión</button>
-    </nav>
-  </header>
+  </div>
+
+  <nav class="enlaces">
+    <a href="/admin">Administrador</a>
+
+    <button
+    id="btn-instalar"
+    class="boton boton-primario"
+    style="padding:9px 16px;"
+  >
+    📲 Instalar App
+  </button>
+
+    <button
+      id="btn-logout-usuario"
+      class="boton boton-secundario"
+      style="padding:9px 16px;"
+    >
+      Cerrar sesión
+    </button>
+  </nav>
+</header>
+
 
   <section class="tarjeta">
     <h2>Marca tu asistencia</h2>
@@ -87,6 +104,66 @@
     </div>
   </div>
 </div>
+<script>
+
+let eventoInstalacion = null;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    eventoInstalacion = e;
+
+    const boton = document.getElementById("btn-instalar");
+
+    if (boton) {
+        boton.style.display = "inline-block";
+    }
+
+    console.log("PWA lista para instalar");
+});
+
+window.addEventListener("appinstalled", () => {
+    console.log("Aplicación instalada correctamente");
+
+    const boton = document.getElementById("btn-instalar");
+
+    if (boton) {
+        boton.style.display = "none";
+    }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    const boton = document.getElementById("btn-instalar");
+
+    if (!boton) return;
+
+    boton.addEventListener("click", async () => {
+
+        if (!eventoInstalacion) {
+            alert(
+                "Para instalar la aplicación:\n\n" +
+                "Android: Menú ⋮ → Instalar aplicación\n\n" +
+                "iPhone: Compartir → Añadir a pantalla de inicio"
+            );
+            return;
+        }
+
+        eventoInstalacion.prompt();
+
+        const resultado = await eventoInstalacion.userChoice;
+
+        if (resultado.outcome === "accepted") {
+            console.log("Usuario aceptó la instalación");
+        } else {
+            console.log("Usuario canceló la instalación");
+        }
+
+        boton.style.display = "none";
+        eventoInstalacion = null;
+    });
+});
+
+</script>
 
 <script src="/static/js/principal.js"></script>
 <script src="/static/js/registrar_sw.js"></script>
