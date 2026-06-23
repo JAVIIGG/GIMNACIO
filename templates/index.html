@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimnasio - Registro de Asistencia</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="envoltura">
+
+  <header class="cabecera">
+    <div class="marca">
+      <div class="dorsal">G</div>
+      <div>
+        <h1>Gimnasio Control</h1>
+        <p>Registro diario de asistencia</p>
+      </div>
+    </div>
+    <nav class="enlaces">
+      <a href="/admin">Administrador</a>
+      <button id="btn-logout-usuario" class="boton boton-secundario" style="padding:9px 16px;">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Marca tu asistencia</h2>
+    <p class="texto-tenue mt-0">Confirma tu entrada de hoy con un clic.</p>
+
+    <div class="fila-botones">
+      <button id="btn-marcar-asistencia" class="boton boton-primario boton-ancho">Registrar asistencia de hoy</button>
+    </div>
+
+    <div id="resultado"></div>
+  </section>
+
+  <section id="tarjeta-perfil" class="tarjeta oculto">
+    <h2>Tu membresía</h2>
+    <div id="contenido-perfil"></div>
+  </section>
+
+</div>
+
+<!-- Modal: confirmar edición de perfil -->
+<div id="modal-confirmar-edicion" class="fondo-modal oculto">
+  <div class="modal">
+    <h3>Editar perfil</h3>
+    <p>Te enviamos un correo de confirmación. ¿Desea editar su perfil ahora?</p>
+    <div class="fila-botones">
+      <button id="btn-confirmar-si" class="boton boton-primario">Sí, editar</button>
+      <button id="btn-confirmar-no" class="boton boton-secundario">No, cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal: editar datos personales -->
+<div id="modal-editar" class="fondo-modal oculto">
+  <div class="modal">
+    <h3>Editar mis datos</h3>
+    <form id="form-editar">
+      <label for="edit_correo">Correo electrónico</label>
+      <input type="email" id="edit_correo" required>
+      <label for="edit_telefono">Teléfono</label>
+      <input type="tel" id="edit_telefono" required>
+      <label for="edit_direccion">Dirección</label>
+      <input type="text" id="edit_direccion" required>
+      <div class="fila-botones">
+        <button type="submit" class="boton boton-primario">Guardar cambios</button>
+        <button type="button" id="btn-cancelar-editar" class="boton boton-secundario">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal: membresía vencida -->
+<div id="modal-vencido" class="fondo-modal oculto">
+  <div class="modal">
+    <h3>Membresía vencida</h3>
+    <p>Se acabó tu mensualidad, ¿desea pagarlo?</p>
+    <div class="fila-botones">
+      <button id="btn-vencido-si" class="boton boton-primario">Sí, pagar</button>
+      <button id="btn-vencido-no" class="boton boton-secundario">No, ahora no</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/principal.js"></script>
+<script src="/static/js/registrar_sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimnasio - Acceso Administrador</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="envoltura" style="max-width:420px;">
+
+  <header class="cabecera">
+    <div class="marca">
+      <div class="dorsal">G</div>
+      <div>
+        <h1>CAMARA DEL TIEMPO</h1>
+        <p>Acceso de administrador</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Iniciar sesión</h2>
+
+    {% if error %}
+    <div class="alerta alerta-error">{{ error }}</div>
+    {% endif %}
+
+    <form id="form-login">
+      <label for="usuario">Usuario</label>
+      <input type="text" id="usuario" required autocomplete="username">
+
+      <label for="password">Contraseña</label>
+      <input type="password" id="password" required autocomplete="current-password">
+
+      <div class="fila-botones">
+        <button type="submit" class="boton boton-primario boton-ancho">Entrar</button>
+      </div>
+    </form>
+
+    <div id="resultado"></div>
+    <p class="texto-tenue" style="margin-top:18px; text-align:center;">
+      <a href="/" style="color:var(--texto-tenue);">&larr; Volver al inicio</a>
+    </p>
+  </section>
+
+</div>
+
+<script src="/static/js/admin_login.js"></script>
+<script src="/static/js/registrar_sw.js"></script>
+</body>
+</html>

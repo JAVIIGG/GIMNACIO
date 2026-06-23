@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimnasio - Verifica tu cuenta</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="envoltura" style="max-width:420px;">
+
+  <header class="cabecera">
+    <div class="marca">
+      <div class="dorsal">G</div>
+      <div>
+        <h1>CAMARA DEL TIEMPO</h1>
+        <p>Verifica tu cuenta</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Código de verificación</h2>
+    <p class="texto-tenue mt-0">
+      Te enviamos un código de 6 dígitos por SMS a tu teléfono. Ingrésalo aquí para activar tu cuenta.
+    </p>
+
+    <form id="form-verificar">
+      <label for="codigo">Código de 6 dígitos</label>
+      <input type="text" id="codigo" inputmode="numeric" maxlength="6" placeholder="000000" required>
+
+      <div class="fila-botones">
+        <button type="submit" class="boton boton-primario boton-ancho">Verificar cuenta</button>
+      </div>
+    </form>
+
+    <div id="resultado"></div>
+
+    <p class="texto-tenue" style="margin-top:18px; text-align:center; font-size:13.5px;">
+      ¿No te llegó? <button id="btn-reenviar" class="boton boton-secundario" style="padding:6px 14px; font-size:13px;">Reenviar código</button>
+    </p>
+  </section>
+
+</div>
+
+<script src="/static/js/verificar.js"></script>
+<script src="/static/js/registrar_sw.js"></script>
+</body>
+</html>

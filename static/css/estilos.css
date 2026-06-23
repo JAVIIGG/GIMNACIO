@@ -1,0 +1,400 @@
+/* =========================================================================
+   ESTILOS GLOBALES - Sistema de Asistencia de Gimnasio
+   Paleta: fondo casi negro, tarjetas grafito, acento verde-lima eléctrico.
+   Tipografía: Archivo Black (display, "placa de dorsal") + Inter (cuerpo).
+   ========================================================================= */
+
+:root {
+  --bg: #0b0d0c;
+  --bg-soft: #111413;
+  --card: #16191a;
+  --card-border: #232726;
+  --texto: #eef1ee;
+  --texto-tenue: #9aa39d;
+  --acento: #c8ff3d;
+  --acento-oscuro: #9bd11e;
+  --verde: #3ddc84;
+  --amarillo: #ffc94a;
+  --rojo: #ff5a5a;
+  --radio: 14px;
+  --fuente-display: "Archivo Black", "Arial Black", sans-serif;
+  --fuente-cuerpo: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 15% 0%, #1a1f1a 0%, var(--bg) 55%);
+  color: var(--texto);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.envoltura {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 20px 64px;
+}
+
+/* --- Cabecera con placa de dorsal --- */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.marca .dorsal {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: var(--acento);
+  color: #0b0d0c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--fuente-display);
+  font-size: 22px;
+  transform: rotate(-4deg);
+  box-shadow: 0 6px 18px rgba(200, 255, 61, 0.25);
+}
+
+.marca h1 {
+  font-family: var(--fuente-display);
+  font-size: 20px;
+  letter-spacing: 0.5px;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.marca p {
+  margin: 2px 0 0;
+  color: var(--texto-tenue);
+  font-size: 13px;
+}
+
+nav.enlaces {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+nav.enlaces a {
+  color: var(--texto);
+  text-decoration: none;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--card-border);
+  font-size: 13.5px;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+nav.enlaces a:hover,
+nav.enlaces a:focus-visible {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+/* --- Tarjetas --- */
+.tarjeta {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radio);
+  padding: 28px;
+  margin-bottom: 22px;
+}
+
+.tarjeta h2 {
+  font-family: var(--fuente-display);
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin: 0 0 18px;
+}
+
+/* --- Formularios --- */
+label {
+  display: block;
+  font-size: 13px;
+  color: var(--texto-tenue);
+  margin: 14px 0 6px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="number"],
+input[type="password"],
+select {
+  width: 100%;
+  padding: 13px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--card-border);
+  background: var(--bg-soft);
+  color: var(--texto);
+  font-size: 15px;
+  font-family: var(--fuente-cuerpo);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+input:focus-visible,
+select:focus-visible {
+  border-color: var(--acento);
+}
+
+.checkbox-fila {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.checkbox-fila input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--acento);
+}
+
+.checkbox-fila label {
+  margin: 0;
+  font-size: 14px;
+  color: var(--texto);
+}
+
+/* --- Botones --- */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-family: var(--fuente-cuerpo);
+  font-weight: 700;
+  font-size: 14.5px;
+  transition: transform 0.1s ease, opacity 0.15s ease;
+}
+
+.boton:active {
+  transform: scale(0.98);
+}
+
+.boton-primario {
+  background: var(--acento);
+  color: #0b0d0c;
+}
+
+.boton-primario:hover {
+  background: var(--acento-oscuro);
+}
+
+.boton-secundario {
+  background: transparent;
+  color: var(--texto);
+  border: 1px solid var(--card-border);
+}
+
+.boton-secundario:hover {
+  border-color: var(--texto);
+}
+
+.boton-peligro {
+  background: var(--rojo);
+  color: #1a0505;
+}
+
+.boton-ancho {
+  width: 100%;
+}
+
+.fila-botones {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+/* --- Número de dorsal gigante (signature) --- */
+.dorsal-gigante {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.dorsal-gigante .numero {
+  font-family: var(--fuente-display);
+  font-size: clamp(64px, 18vw, 130px);
+  color: var(--acento);
+  line-height: 1;
+  letter-spacing: -2px;
+}
+
+.dorsal-gigante .etiqueta {
+  color: var(--texto-tenue);
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 6px;
+}
+
+/* --- Indicador de membresía tipo "tanque de energía" --- */
+.medidor {
+  margin-top: 18px;
+}
+
+.medidor-barra {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+}
+
+.medidor-relleno {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+
+.medidor-relleno.verde { background: var(--verde); }
+.medidor-relleno.amarillo { background: var(--amarillo); }
+.medidor-relleno.rojo { background: var(--rojo); }
+
+.medidor-texto {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--texto-tenue);
+  margin-top: 8px;
+}
+
+.etiqueta-estado {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.etiqueta-estado.verde { background: rgba(61, 220, 132, 0.15); color: var(--verde); }
+.etiqueta-estado.amarillo { background: rgba(255, 201, 74, 0.15); color: var(--amarillo); }
+.etiqueta-estado.rojo { background: rgba(255, 90, 90, 0.15); color: var(--rojo); }
+
+/* --- Mensajes / Alertas --- */
+.alerta {
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 14.5px;
+  margin-top: 16px;
+  border: 1px solid transparent;
+}
+
+.alerta-exito {
+  background: rgba(61, 220, 132, 0.12);
+  border-color: rgba(61, 220, 132, 0.35);
+  color: var(--verde);
+}
+
+.alerta-aviso {
+  background: rgba(255, 201, 74, 0.12);
+  border-color: rgba(255, 201, 74, 0.35);
+  color: var(--amarillo);
+}
+
+.alerta-error {
+  background: rgba(255, 90, 90, 0.12);
+  border-color: rgba(255, 90, 90, 0.35);
+  color: var(--rojo);
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* --- Tabla de usuarios (panel admin) --- */
+.tabla-envoltura {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--card-border);
+  white-space: nowrap;
+}
+
+th {
+  color: var(--texto-tenue);
+  text-transform: uppercase;
+  font-size: 11.5px;
+  letter-spacing: 0.5px;
+}
+
+tr:hover td {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+/* --- Modal --- */
+.fondo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radio);
+  padding: 28px;
+  max-width: 420px;
+  width: 100%;
+}
+
+.modal h3 {
+  font-family: var(--fuente-display);
+  font-size: 16px;
+  text-transform: uppercase;
+  margin: 0 0 12px;
+}
+
+/* --- Texto utilitario --- */
+.texto-tenue { color: var(--texto-tenue); }
+.texto-centro { text-align: center; }
+.mt-0 { margin-top: 0; }
+
+@media (max-width: 600px) {
+  .cabecera { flex-direction: column; align-items: flex-start; }
+  th, td { padding: 10px 8px; }
+}

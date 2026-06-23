@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimnasio - Registro de Usuario</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="envoltura">
+
+  <header class="cabecera">
+    <div class="marca">
+      <div class="dorsal">G</div>
+      <div>
+        <h1>Gimnasio Control</h1>
+        <p>Alta de nuevo integrante</p>
+      </div>
+    </div>
+    <nav class="enlaces">
+      <a href="/">Inicio</a>
+      <a href="/admin">Administrador</a>
+    </nav>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Datos personales</h2>
+    <p class="texto-tenue mt-0">Llena tus datos para inscribirte. Te enviaremos tu número de usuario por SMS.</p>
+
+    <form id="form-registro">
+      <label for="nombre">Nombre</label>
+      <input type="text" id="nombre" required>
+
+      <label for="apellidos">Apellidos</label>
+      <input type="text" id="apellidos" required>
+
+      <label for="correo">Correo electrónico</label>
+      <input type="email" id="correo" required>
+
+      <label for="telefono">Número telefónico</label>
+      <input type="tel" id="telefono" placeholder="10 dígitos" required>
+
+      <label for="direccion">Dirección</label>
+      <input type="text" id="direccion" required>
+
+      <label for="password">Crea una contraseña</label>
+      <input type="password" id="password" minlength="6" placeholder="Mínimo 6 caracteres" required>
+
+      <div class="checkbox-fila">
+        <input type="checkbox" id="es_estudiante">
+        <label for="es_estudiante">Soy estudiante (aplica para descuentos futuros)</label>
+      </div>
+
+      <div class="fila-botones">
+        <button type="submit" class="boton boton-primario boton-ancho">Inscribirme</button>
+      </div>
+    </form>
+
+    <div id="resultado"></div>
+  </section>
+
+</div>
+
+<script src="/static/js/registro.js"></script>
+<script src="/static/js/registrar_sw.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gimnasio - Panel Administrador</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b0d0c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/estilos.css">
+</head>
+<body>
+<div class="envoltura" style="max-width:1100px;">
+
+  <header class="cabecera">
+    <div class="marca">
+      <div class="dorsal">G</div>
+      <div>
+        <h1>Gimnasio Control</h1>
+        <p>Panel de administrador</p>
+      </div>
+    </div>
+    <nav class="enlaces">
+      <a href="/">Inicio</a>
+      <button id="btn-logout" class="boton boton-secundario" style="padding:9px 16px;">Cerrar sesión</button>
+    </nav>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Usuarios registrados (<span id="conteo-usuarios">0</span>)</h2>
+    <div class="tabla-envoltura">
+      <table>
+        <thead>
+          <tr>
+            <th>No.</th>
+            <th>Nombre</th>
+            <th>Correo</th>
+            <th>Teléfono</th>
+            <th>Días restantes</th>
+            <th>Estado</th>
+            <th>Vence</th>
+            <th>Cobrar</th>
+            <th>Eliminar</th>
+          </tr>
+        </thead>
+        <tbody id="cuerpo-tabla">
+          <tr><td colspan="9" class="texto-tenue">Cargando usuarios...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+
+<!-- Modal de cobro -->
+<div id="modal-pago" class="fondo-modal oculto">
+  <div class="modal">
+    <h3 id="pago-titulo">Cobrar membresía</h3>
+    <p class="texto-tenue" id="pago-usuario-info"></p>
+
+    <label for="pago-tipo">Tipo de pago</label>
+    <select id="pago-tipo">
+      <option value="mensualidad">Mensualidad</option>
+      <option value="anualidad">Anualidad</option>
+    </select>
+
+    <div class="checkbox-fila">
+      <input type="checkbox" id="pago-descuento">
+      <label for="pago-descuento">Aplicar descuento de estudiante</label>
+    </div>
+
+    <div class="alerta alerta-exito" id="pago-monto-box">
+      Monto a cobrar: <strong id="pago-monto">$400 MXN</strong>
+    </div>
+
+    <div class="fila-botones">
+      <button id="btn-confirmar-pago" class="boton boton-primario">Confirmar cobro</button>
+      <button id="btn-cancelar-pago" class="boton boton-secundario">Cancelar</button>
+    </div>
+    <div id="resultado-pago"></div>
+  </div>
+</div>
+
+<script src="/static/js/admin_panel.js"></script>
+<script src="/static/js/registrar_sw.js"></script>
+</body>
+</html>
