@@ -37,10 +37,17 @@ app = Flask(__name__)
 app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "cambia-esta-clave-en-produccion")
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-# En Windows, os.path.join usa backslashes (\), pero SQLAlchemy/SQLite requieren
-# forward slashes (/) en la URL. Por eso convertimos las barras antes de construirla.
+
+# Crear carpeta instance si no existe
+os.makedirs(os.path.join(BASE_DIR, "instance"), exist_ok=True)
+
 _ruta_db = os.path.join(BASE_DIR, "instance", "gimnasio.db").replace("\\", "/")
-DATABASE_URL = os.environ.get("DATABASE_URL") or f"sqlite:///{_ruta_db}"
+
+DATABASE_URL = os.environ.get("DATABASE_URL")
+if not DATABASE_URL:
+    DATABASE_URL = f"sqlite:///{_ruta_db}"
+
+
 app.config["SQLALCHEMY_DATABASE_URI"] = DATABASE_URL
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
@@ -208,7 +215,6 @@ def registrar_asistencia():
     else:
         respuesta["mensaje"] = f"¡Bienvenido {usuario.nombre}! Asistencia registrada correctamente."
 
-    # Alerta de vencimiento de membresía (igual aplique si ya se había registrado hoy o no)
     estado = usuario.estado_membresia()
     respuesta["membresia"] = {
         "dias_restantes": usuario.dias_restantes(),
@@ -220,9 +226,7 @@ def registrar_asistencia():
     return jsonify(respuesta)
 
 
-# ---------------------------------------------------------------------------
-# API: REGISTRO DE NUEVOS USUARIOS
-# ---------------------------------------------------------------------------
+#aqui 
 @app.route("/api/registro", methods=["POST"])
 def registrar_usuario():
     """
@@ -250,7 +254,7 @@ def registrar_usuario():
     if Usuario.query.filter_by(correo=datos["correo"].strip()).first():
         return jsonify({"ok": False, "mensaje": "Ya existe una cuenta registrada con ese correo."}), 409
 
-    # Número de usuario = cantidad de usuarios ya registrados + 1 (consecutivo)
+    #Usuarios que se registran sumando 1
     total_usuarios = Usuario.query.count()
     nuevo_numero_usuario = total_usuarios + 1
 
@@ -275,8 +279,7 @@ def registrar_usuario():
     db.session.add(nuevo_usuario)
     db.session.commit()
 
-    # Generamos el código de verificación y lo mandamos por SMS junto con el
-    # número de usuario, en un solo mensaje.
+    #se genera codigo de verificacion y se manda a sms
     codigo = _crear_codigo_verificacion(nuevo_usuario, tipo="registro")
     mensaje_sms = (
         f"Gracias por inscribirte al Gimnasio tu numero de usuario es {nuevo_numero_usuario}. "
@@ -292,9 +295,7 @@ def registrar_usuario():
     }), 201
 
 
-# ---------------------------------------------------------------------------
-# API: VERIFICACIÓN DE CUENTA (código SMS)
-# ---------------------------------------------------------------------------
+
 @app.route("/api/verificar-codigo", methods=["POST"])
 def verificar_codigo_registro():
     """
@@ -343,9 +344,6 @@ def reenviar_codigo_registro():
     return jsonify({"ok": True, "mensaje": "Te enviamos un nuevo código por SMS."})
 
 
-# ---------------------------------------------------------------------------
-# API: LOGIN / LOGOUT DE USUARIO (correo + contraseña)
-# ---------------------------------------------------------------------------
 @app.route("/api/login", methods=["POST"])
 def login_usuario():
     datos = request.get_json(force=True)
@@ -374,9 +372,6 @@ def logout_usuario():
     return jsonify({"ok": True, "mensaje": "Sesión cerrada."})
 
 
-# ---------------------------------------------------------------------------
-# API: RECUPERACIÓN DE CONTRASEÑA (vía correo electrónico)
-# ---------------------------------------------------------------------------
 @app.route("/api/recuperar/solicitar", methods=["POST"])
 def recuperar_solicitar():
     """
@@ -435,9 +430,7 @@ def recuperar_confirmar():
     return jsonify({"ok": True, "mensaje": "Contraseña actualizada. Ya puedes iniciar sesión."})
 
 
-# ---------------------------------------------------------------------------
-# API: EDICIÓN DE PERFIL (requiere sesión del propio usuario)
-# ---------------------------------------------------------------------------
+
 @app.route("/api/perfil/solicitar-edicion", methods=["POST"])
 @login_usuario_requerido
 def solicitar_edicion_perfil():
@@ -663,6 +656,9 @@ def service_worker():
     respuesta.headers["Content-Type"] = "application/javascript"
     respuesta.headers["Service-Worker-Allowed"] = "/"
     return respuesta
+@app.route("/offline")
+def offline():
+    return render_template("offline.html")
 
 
 # ---------------------------------------------------------------------------
